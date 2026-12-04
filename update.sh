@@ -56,6 +56,25 @@ update_codex() {
   done | write codex "$version"
 }
 
+# Google's updater serves one manifest per platform: version, url, sha512 (hex).
+update_antigravity-cli() {
+  local base=https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests
+  local version manifest platforms='{}' system name url hex
+  version=$(curl -fsSL "$base/linux_amd64_musl.json" | jq -r .version)
+  [ "$version" != "$(current antigravity-cli)" ] || { echo "antigravity-cli: already at $version"; return; }
+  for p in x86_64-linux:linux_amd64_musl aarch64-linux:linux_arm64_musl aarch64-darwin:darwin_arm64; do
+    system=${p%%:*} name=${p#*:}
+    manifest=$(curl -fsSL "$base/$name.json")
+    [ "$(jq -r .version <<<"$manifest")" = "$version" ] || { echo "antigravity-cli: $name not at $version yet" >&2; exit 1; }
+    url=$(jq -r .url <<<"$manifest") hex=$(jq -r .sha512 <<<"$manifest")
+    [ -n "$hex" ] && [ "$hex" != null ] || { echo "antigravity-cli: no checksum for $name" >&2; exit 1; }
+    platforms=$(jq --arg s "$system" --arg u "$url" --arg h "sha512-$(xxd -r -p <<<"$hex" | base64 -w0)" \
+      '. + {($s): {url: $u, hash: $h}}' <<<"$platforms")
+  done
+  jq -n --arg v "$version" --argjson p "$platforms" '{version: $v, platforms: $p}' >pkgs/antigravity-cli/sources.json
+  echo "antigravity-cli: updated to $version"
+}
+
 pkgs=("$@")
-[ ${#pkgs[@]} -gt 0 ] || pkgs=(t3code claude-code codex)
+[ ${#pkgs[@]} -gt 0 ] || pkgs=(t3code claude-code codex antigravity-cli)
 for pkg in "${pkgs[@]}"; do "update_$pkg"; done

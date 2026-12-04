@@ -2,7 +2,7 @@ name: Update packages
 
 on:
   schedule:
-    - cron: "17 * * * *" # T3 nightlies, Claude Code and Codex all ship several times a day
+    - cron: "17 * * * *" # T3 nightlies, Claude Code, Codex and Antigravity CLI all ship several times a day
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           failed=()
-          for pkg in t3code claude-code codex; do
+          for pkg in t3code claude-code codex antigravity-cli; do
             ./update.sh "$pkg" || { failed+=("$pkg"); git checkout -- "pkgs/$pkg"; continue; }
             git diff --quiet -- "pkgs/$pkg" && continue
             if nix build -L --no-link ".#$pkg"; then
