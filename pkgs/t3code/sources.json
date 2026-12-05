@@ -1,17 +1,17 @@
 {
-  "version": "0.1.14-nightly.20261204.5734",
+  "version": "0.1.14-nightly.20261205.5748",
   "platforms": {
     "x86_64-linux": {
       "name": "linux-x64",
-      "hash": "sha256-t/Ag9c6SgbsXxol73ZKAFrS4DGsh5IKYUzOK5EHoHDY="
+      "hash": "sha256-m5Bw1aCA0SeIUmIHUFdIaJELlLKOL3l1VDYo4SntwRA="
     },
     "aarch64-linux": {
       "name": "linux-arm64",
-      "hash": "sha256-6bZQsZyrPImC7kDwD5QZ7PcCOLbtEWaZsIabdqEyk5c="
+      "hash": "sha256-9Rpy44VFFQYwmcw+bhK7iouRKz96ENPkCEVlp4byhs4="
     },
     "aarch64-darwin": {
       "name": "darwin-arm64",
-      "hash": "sha256-8wxkY919X3FHRmSmgbcIUJm/PI3qzVdg+nm2QjcgMKI="
+      "hash": "sha256-EYppNA27ACwGqwqOOlSQzIZfg1ET0zcIE+7Z6Y33AXw="
     }
   }
 }
