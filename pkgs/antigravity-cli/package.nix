@@ -19,8 +19,7 @@ stdenv.mkDerivation {
     inherit (platform) url hash;
   };
 
-  # The archive is the one Go binary, `antigravity`. On Linux it is the static
-  # musl build, so nothing needs patching.
+  # The archive contains a single binary, `antigravity`.
   sourceRoot = ".";
   nativeBuildInputs = [ makeWrapper ];
   dontStrip = true;
@@ -30,6 +29,9 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dm755 antigravity $out/libexec/agy
+    ${lib.optionalString stdenv.hostPlatform.isLinux ''
+      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/libexec/agy
+    ''}
     makeWrapper $out/libexec/agy $out/bin/agy \
       --argv0 agy \
       --set AGY_CLI_DISABLE_AUTO_UPDATE 1

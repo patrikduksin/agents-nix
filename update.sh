@@ -60,9 +60,9 @@ update_codex() {
 update_antigravity-cli() {
   local base=https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests
   local version manifest platforms='{}' system name url hex
-  version=$(curl -fsSL "$base/linux_amd64_musl.json" | jq -r .version)
+  version=$(curl -fsSL "$base/linux_amd64.json" | jq -r .version)
   [ "$version" != "$(current antigravity-cli)" ] || { echo "antigravity-cli: already at $version"; return; }
-  for p in x86_64-linux:linux_amd64_musl aarch64-linux:linux_arm64_musl aarch64-darwin:darwin_arm64; do
+  for p in x86_64-linux:linux_amd64 aarch64-linux:linux_arm64 aarch64-darwin:darwin_arm64; do
     system=${p%%:*} name=${p#*:}
     manifest=$(curl -fsSL "$base/$name.json")
     [ "$(jq -r .version <<<"$manifest")" = "$version" ] || { echo "antigravity-cli: $name not at $version yet" >&2; exit 1; }

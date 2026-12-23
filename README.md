@@ -7,7 +7,7 @@ Nix packages, built from official release binaries and bumped every hour:
 | `t3code` | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) release archives | nightly |
 | `claude-code` | Anthropic's native build (`claude-code-releases` bucket) | latest |
 | `codex` | [openai/codex](https://github.com/openai/codex) release binaries (static musl on Linux) | stable, no alphas |
-| `antigravity-cli` (`agy`) | Google's [Antigravity CLI](https://antigravity.google/docs/cli/install) release archives (static musl on Linux) | latest |
+| `antigravity-cli` (`agy`) | Google's [Antigravity CLI](https://antigravity.google/docs/cli/install) release archives (glibc on Linux) | latest |
 
 Nothing is compiled: each package downloads a binary and, on Linux, points it
 at the Nix glibc. nixpkgs ships these too, but days behind.
